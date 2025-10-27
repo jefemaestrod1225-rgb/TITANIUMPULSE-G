@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Titanium Pulse Games — The Last Experiment</title>
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container header-row">
+        <div class="brand">
+            <!-- Logo image: usar archivo existente 'LOGO No.9.png' en la carpeta imagenes -->
+            <img class="logo" alt="Titanium Pulse Games" src="imagenes/LOGO%20No.9.png">
+            <div class="brand-text">
+                <div class="title">Titanium Pulse Games</div>
+                <div class="subtitle">Donde la imaginación cobra vida en cada pixel</div>
+            </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Principal">
+            <a href="#home" class="nav-link">Inicio</a>
+            <a href="#contact" class="nav-link">Contacto</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="btn btn-ghost" onclick="openModal('loginModal')">Iniciar sesión</button>
+            <button class="btn btn-primary" onclick="openModal('registerModal')">Registrarse</button>
+
+            <div class="controls">
+                <button class="icon-btn" title="Aumentar texto" onclick="zoomIn()">+</button>
+                <button class="icon-btn" title="Reducir texto" onclick="zoomOut()">−</button>
+                <button class="icon-btn" id="contrastBtn" title="Alternar alto contraste" onclick="toggleContrast()">HC</button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main id="home" class="container main-content">
+    <section class="hero">
+        <h1>Donde la Imaginación Cobra Vida en Cada Pixel</h1>
+        <p class="lead">Desarrollamos videojuegos inmersivos con enfoque en narrativa, sonido y experiencias adaptativas. <strong>The Last Experiment</strong> es nuestro proyecto insignia: un terror RPG con IA adaptativa.</p>
+    </section>
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <div class="tabs-nav" role="tablist" aria-label="Secciones del sitio">
+            <button class="tab-btn active" data-target="about" role="tab" aria-selected="true">Sobre Nosotros</button>
+            <button class="tab-btn" data-target="game" role="tab">The Last Experiment</button>
+            <button class="tab-btn" data-target="team" role="tab">Equipo</button>
+            <button class="tab-btn" data-target="strategy" role="tab">Estrategia</button>
+            <button class="tab-btn" data-target="suggestions" role="tab">Sugerencias</button>
+        </div>
+
+        <section id="about" class="tab-panel active" role="tabpanel">
+            <h2>Sobre la Empresa</h2>
+            <div class="grid-3">
+                <article class="card">
+                    <i class="fas fa-bullseye card-icon"></i>
+                    <h3>Misión</h3>
+                    <p>Crear experiencias inmersivas que mezclen narrativa profunda, diseño audiovisual e IA que se adapte al jugador.</p>
+                </article>
+                <article class="card">
+                    <i class="fas fa-eye card-icon"></i>
+                    <h3>Visión</h3>
+                    <p>Ser un estudio de referencia en América Latina para juegos narrativos de terror, reconocido por innovación técnica y experiencias emocionales.</p>
+                </article>
+                <article class="card">
+                    <i class="fas fa-heart card-icon"></i>
+                    <h3>Valores</h3>
+                    <ul class="values-list">
+                        <li><i class="fas fa-star"></i> Creatividad</li>
+                        <li><i class="fas fa-cogs"></i> Calidad técnica</li>
+                        <li><i class="fas fa-chart-line"></i> Iteración guiada por datos</li>
+                        <li><i class="fas fa-users"></i> Respeto por la comunidad</li>
+                        <li><i class="fas fa-balance-scale"></i> Responsabilidad ética en IA</li>
+                    </ul>
+                </article>
+            </div>
+
+            <p class="center muted">Titanium Pulse Games nace en <strong>2025</strong> como estudio independiente, combinando arte 3D, narrativa interactiva y programación para experiencias AAA-lite.</p>
+
+            <div class="center">
+                <button class="btn btn-cta" onclick="speakAboutCompany()"><i class="fas fa-volume-up"></i> Hablar sobre la Empresa</button>
+            </div>
+        </section>
+
+        <section id="game" class="tab-panel" role="tabpanel" aria-hidden="true">
+            <h2>The Last Experiment</h2>
+
+            <div class="cover-box">
+                <h3>Portada del Juego</h3>
+                <img class="cover-img" src="imagenes/FONDO-The%20Last%20Experiment.png" alt="Portada - The Last Experiment">
+                <p><strong>THE LAST EXPERIMENT</strong> — Juego de Terror RPG 3D. Adéntrate en los pasillos de un laboratorio abandonado: decisiones que cambian el destino, enemigos impulsados por IA adaptativa y secretos que esperan ser descubiertos.</p>
+                <p class="muted"><em>(Diseño Preliminar)</em></p>
+            </div>
+
+            <h3>Personajes Principales</h3>
+            <div class="grid-4 clickable-cards">
+                <div class="card" role="button" tabindex="0" data-char="nathan" onclick="openCharacterModal('nathan')"><img class="card-thumb" alt="Nathan Graves"><h4>Nathan Graves</h4><p>Investigador del Proyecto Omega.</p></div>
+                <div class="card" role="button" tabindex="0" data-char="jonas" onclick="openCharacterModal('jonas')"><img class="card-thumb" alt="Jonas Reed"><h4>Jonas Reed</h4><p>Ingeniero de sistemas, quebrado por lo vivido.</p></div>
+                <div class="card" role="button" tabindex="0" data-char="iris" onclick="openCharacterModal('iris')"><img class="card-thumb" alt="Iris Valen"><h4>Iris Valen</h4><p>Médica de campo, esperanza de revertir los experimentos.</p></div>
+                <div class="card" role="button" tabindex="0" data-char="elias" onclick="openCharacterModal('elias')"><img class="card-thumb" alt="Elías Ward"><h4>Elías Ward</h4><p>Soldado asignado a la seguridad del laboratorio.</p></div>
+                <div class="card" role="button" tabindex="0" data-char="evelyn" onclick="openCharacterModal('evelyn')"><img class="card-thumb" alt="Dra. Évelyn Marek"><h4>Dra. Évelyn Marek</h4><p>Científica principal, fusionada con el núcleo.</p></div>
+            </div>
+
+            <h3>Armas Biológicas y Tecnológicas</h3>
+            <div class="grid-4 clickable-cards">
+                <div class="card" onclick="openWeaponModal('fauce-omega')"><i class="fas fa-crosshairs card-icon"></i><h4>Fauce Omega</h4><p>Pistola orgánico-mecánica.</p></div>
+                <div class="card" onclick="openWeaponModal('nodulo-infernal')"><i class="fas fa-bolt card-icon"></i><h4>Nódulo Infernal</h4><p>Lanzador de energía orgánica.</p></div>
+                <div class="card" onclick="openWeaponModal('symbioblade')"><i class="fas fa-sword card-icon"></i><h4>SymbioBlade</h4><p>Espada viva que segrega ácido.</p></div>
+                <div class="card" onclick="openWeaponModal('plaguespore')"><i class="fas fa-bomb card-icon"></i><h4>Plague Spore Grenade</h4><p>Granada de esporas corrosivas.</p></div>
+                <div class="card" onclick="openWeaponModal('rifle-sonico')"><i class="fas fa-volume-up card-icon"></i><h4>Rifle Sónico</h4><p>Ondas sonoras que desorientan.</p></div>
+                <div class="card" onclick="openWeaponModal('lanzador-plasma')"><i class="fas fa-fire card-icon"></i><h4>Lanzador de Plasma Térmico</h4><p>Arma tecnológica de alta precisión.</p></div>
+            </div>
+
+            <h3>Extractos de Narrativa</h3>
+            <div class="stacked">
+                <div class="narrative"><h4>El Olor de la Sangre</h4><p>Los pasillos ya no son refugio, son trampas que se estrechan como un laberinto hecho para ahogar la esperanza...</p></div>
+                <div class="narrative"><h4>La Voz en las Paredes</h4><p>Al principio pensé que era mi eco. Los pasillos están llenos de tuberías oxidadas que distorsionan cualquier sonido...</p></div>
+                <div class="narrative"><h4>El Latido del Núcleo</h4><p>Cuando escuché el ruido pensé que eran ratas. El chasquido de uñas diminutas sobre el metal...</p></div>
+            </div>
+
+            <h3>Trailer</h3>
+            <div class="cover-box">
+                <!-- intenta usar un video local 'imagenes/trailer.mp4' como trailer, sino se mostrará el poster imagen -->
+                <video class="cover-img" controls poster="imagenes/FONDO-The%20Last%20Experiment.png">
+                    <source src="imagenes/trailer.mp4" type="video/mp4">
+                    Tu navegador no soporta el elemento de video.
+                </video>
+                <div class="center" style="margin-top:10px;">
+                  <button class="btn btn-primary" type="button" onclick="openTrailerModal()">Ver Trailer (en ventana)</button>
+                  <a class="btn btn-ghost" href="imagenes/trailer.mp4" target="_blank" rel="noopener noreferrer" style="margin-left:8px;">Abrir Trailer (nueva pestaña)</a>
+                </div>
+            </div>
+
+            <h3>Portafolio</h3>
+            <div class="grid-4 portfolio-grid">
+                <div class="card"><img src="imagenes/portfolio_page1.svg" alt="Página 1" class="card-thumb"><h4>Página Web</h4><p>Landing principal del proyecto.</p></div>
+                <div class="card"><img src="imagenes/portfolio_page2.svg" alt="Página 2" class="card-thumb"><h4>Tienda</h4><p>Mockup de la tienda y monetización.</p></div>
+                <div class="card"><img src="imagenes/portfolio_page3.svg" alt="Página 3" class="card-thumb"><h4>Foro</h4><p>Diseño de comunidad y soporte.</p></div>
+                <div class="card"><img src="imagenes/portfolio_page4.svg" alt="Página 4" class="card-thumb"><h4>Soporte</h4><p>Portal de ayuda y FAQ.</p></div>
+            </div>
+
+            <h3>Redes Sociales</h3>
+            <div class="grid-4 social-grid">
+                <a class="card" href="https://facebook.com/" target="_blank" rel="noopener noreferrer"><img src="imagenes/social_facebook.svg" alt="Facebook" class="card-thumb"><h4>Facebook</h4></a>
+                <a class="card" href="https://twitter.com/" target="_blank" rel="noopener noreferrer"><img src="imagenes/social_twitter.svg" alt="Twitter" class="card-thumb"><h4>Twitter</h4></a>
+                <a class="card" href="https://instagram.com/" target="_blank" rel="noopener noreferrer"><img src="imagenes/social_instagram.svg" alt="Instagram" class="card-thumb"><h4>Instagram</h4></a>
+                <a class="card" href="https://youtube.com/" target="_blank" rel="noopener noreferrer"><img src="imagenes/social_youtube.svg" alt="YouTube" class="card-thumb"><h4>YouTube</h4></a>
+            </div>
+        </section>
+
+        <section id="team" class="tab-panel" role="tabpanel" aria-hidden="true">
+            <h2>Equipo de Desarrollo</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Andrés Felipe Torres Páez</h3>
+                    <p><i class="fas fa-briefcase"></i> Dirección y Producción<br>
+                       <i class="fas fa-code"></i> Programación y Desarrollo<br>
+                       <i class="fas fa-palette"></i> Diseño Artístico y Modelado 3D<br>
+                       <i class="fas fa-music"></i> Sonido y Música<br>
+                       <i class="fas fa-bullhorn"></i> Marketing y Estrategia</p>
+                </div>
+                <div class="card">
+                    <h3>Laura Sofía Torres Páez</h3>
+                    <p><i class="fas fa-book"></i> Diseño de Juego y Narrativa<br>
+                       <i class="fas fa-check-circle"></i> QA y Control de Calidad</p>
+                </div>
+                <div class="card">
+                    <h3>José Dimas Castro</h3>
+                    <p><i class="fas fa-palette"></i> Arte y Modelado 3D<br>
+                       <i class="fas fa-music"></i> Sonido y Música</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="strategy" class="tab-panel" role="tabpanel" aria-hidden="true">
+            <h2>Estrategia de Expansión</h2>
+            <div class="grid-3">
+                <div class="card"><i class="fas fa-handshake card-icon"></i><h3>Colaboraciones</h3><p>Con influencers y plataformas para potenciar visibilidad.</p></div>
+                <div class="card"><i class="fas fa-brain card-icon"></i><h3>Análisis Predictivo</h3><p>IA para adaptar experiencias y mejorar engagement en tiempo real.</p></div>
+                <div class="card"><i class="fas fa-expand-arrows-alt card-icon"></i><h3>Contenido Expandible</h3><p>DLC y actualizaciones para mantener la comunidad activa.</p></div>
+            </div>
+        </section>
+
+        <section id="suggestions" class="tab-panel" role="tabpanel" aria-hidden="true">
+            <h2>Haz una Sugerencia</h2>
+            <form id="suggestionForm" class="form-card" novalidate>
+                <label class="sr-only" for="sname">Tu Nombre</label>
+                <input id="sname" type="text" placeholder="Tu nombre" required>
+
+                <label class="sr-only" for="semail">Tu email</label>
+                <input id="semail" type="email" placeholder="Tu email" required>
+
+                <label class="sr-only" for="smessage">Sugerencia</label>
+                <textarea id="smessage" placeholder="Describe tu sugerencia..." required></textarea>
+
+                <select id="scat" required>
+                    <option value="">Categoría</option>
+                    <option value="gameplay">Gameplay</option>
+                    <option value="narrative">Narrativa</option>
+                    <option value="marketing">Marketing</option>
+                    <option value="other">Otro</option>
+                </select>
+
+                <button type="submit" class="btn btn-primary fullwidth">Enviar Sugerencia</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- Contact -->
+    <section id="contact" class="contact-section">
+        <h2>Contacto</h2>
+        <div class="grid-3 contact-grid">
+            <div class="card">
+                <i class="fas fa-phone-alt card-icon" aria-hidden="true"></i>
+                <h4>Teléfonos</h4>
+                <p>315 8533327<br>315 2401799<br>320 8499709</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-envelope card-icon"></i>
+                <h4>Email</h4>
+                <p>titaniumpulsegames@gmail.com</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-calendar-alt card-icon"></i>
+                <h4>Fecha de Fundación</h4>
+                <p>27/10/2025</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="container">
+        <p>&copy; 2025 Titanium Pulse Games. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<!-- Character Modal -->
+<div id="characterModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="characterTitle">
+    <div class="modal-panel">
+        <button class="modal-close" aria-label="Cerrar" onclick="closeModal('characterModal')">&times;</button>
+        <div id="characterDetails" class="modal-body"></div>
+    </div>
+</div>
+
+<!-- Weapon Modal -->
+<div id="weaponModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="weaponTitle">
+    <div class="modal-panel">
+        <button class="modal-close" aria-label="Cerrar" onclick="closeModal('weaponModal')">&times;</button>
+        <div id="weaponDetails" class="modal-body"></div>
+    </div>
+</div>
+
+<!-- Portfolio Viewer Modal -->
+<div id="portfolioViewer" class="modal" aria-hidden="true" role="dialog" aria-labelledby="portfolioTitle">
+  <div class="modal-panel" style="max-width:900px;">
+    <button class="modal-close" aria-label="Cerrar" onclick="closeModal('portfolioViewer')">&times;</button>
+    <div class="modal-body" id="portfolioBody" style="text-align:center;padding:12px;">
+      <button id="pvPrev" class="btn" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);">◀</button>
+      <img id="pvImage" src="" alt="" style="max-width:100%;height:auto;border-radius:8px;">
+      <button id="pvNext" class="btn" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);">▶</button>
+      <div id="pvCaption" style="margin-top:10px;color:var(--muted)"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Auth Modals -->
+<div id="loginModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="loginTitle">
+    <div class="modal-panel">
+        <button class="modal-close" aria-label="Cerrar" onclick="closeModal('loginModal')">&times;</button>
+        <h3 id="loginTitle">Iniciar Sesión</h3>
+        <form onsubmit="handleLogin(event)" class="form-card">
+            <input type="email" placeholder="Email" required>
+            <input type="password" placeholder="Contraseña" required>
+            <button class="btn btn-primary fullwidth" type="submit">Iniciar Sesión</button>
+        </form>
+    </div>
+</div>
+
+<div id="registerModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="registerTitle">
+    <div class="modal-panel">
+        <button class="modal-close" aria-label="Cerrar" onclick="closeModal('registerModal')">&times;</button>
+        <h3 id="registerTitle">Registrarse</h3>
+        <form onsubmit="handleRegister(event)" class="form-card">
+            <input type="text" placeholder="Nombre" required>
+            <input type="email" placeholder="Email" required>
+            <input type="password" placeholder="Contraseña" required>
+            <button class="btn btn-primary fullwidth" type="submit">Registrarse</button>
+        </form>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="script.js"></script>
+</body>
+</html>
