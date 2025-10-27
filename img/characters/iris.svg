@@ -1,0 +1,7 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 160 160'>
+  <defs>
+    <linearGradient id='gI' x1='0' x2='1'><stop offset='0' stop-color='#8BF0C2'/><stop offset='1' stop-color='#3AC5A6'/></linearGradient>
+  </defs>
+  <rect rx='20' width='160' height='160' fill='url(#gI)'/>
+  <text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='Montserrat, sans-serif' font-size='64' font-weight='700' fill='#030B0B'>I</text>
+</svg>

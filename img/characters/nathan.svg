@@ -1,0 +1,7 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 160 160'>
+  <defs>
+    <linearGradient id='gN' x1='0' x2='1'><stop offset='0' stop-color='#5B84F2'/><stop offset='1' stop-color='#A7D8FF'/></linearGradient>
+  </defs>
+  <rect rx='20' width='160' height='160' fill='url(#gN)'/>
+  <text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='Montserrat, sans-serif' font-size='64' font-weight='700' fill='#030B0B'>N</text>
+</svg>
